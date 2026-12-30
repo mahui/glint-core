@@ -1,0 +1,63 @@
+name: Release Glint Core CLI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-cli:
+    name: Build Open-Source CLI (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build glint, glint-tap, glint-hook release binaries
+        run: |
+          cargo build --release --target ${{ matrix.target }} -p glint-cli -p glint-tap -p glint-hook
+
+      - name: Package CLI archive (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p dist-cli
+          cp target/${{ matrix.target }}/release/glint dist-cli/
+          cp target/${{ matrix.target }}/release/glint-tap dist-cli/
+          cp target/${{ matrix.target }}/release/glint-hook dist-cli/
+          tar -czf glint-core-cli-${{ matrix.target }}.tar.gz -C dist-cli .
+
+      - name: Package CLI archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-cli
+          Copy-Item target/${{ matrix.target }}/release/glint.exe dist-cli/
+          Copy-Item target/${{ matrix.target }}/release/glint-tap.exe dist-cli/
+          Copy-Item target/${{ matrix.target }}/release/glint-hook.exe dist-cli/
+          Compress-Archive -Path dist-cli/* -DestinationPath glint-core-cli-${{ matrix.target }}.zip
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: glint-core-cli-${{ matrix.target }}.*

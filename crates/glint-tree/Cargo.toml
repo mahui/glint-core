@@ -1,0 +1,16 @@
+[package]
+name = "glint-tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Merkle chained prefix hashing for automatic multi-agent conversation tree stitching"
+
+[dependencies]
+glint-protocol.workspace = true
+dashmap.workspace = true
+sha2.workspace = true
+hex.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+uuid.workspace = true
+chrono.workspace = true

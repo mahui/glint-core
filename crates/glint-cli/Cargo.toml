@@ -1,0 +1,28 @@
+[package]
+name = "glint-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Glint open-source CLI: proxy, stdio MCP tap, multi-model replay, takeover, and sanitized export"
+
+[[bin]]
+name = "glint"
+path = "src/main.rs"
+
+[dependencies]
+glint-protocol.workspace = true
+glint-adapters.workspace = true
+glint-tree.workspace = true
+glint-storage.workspace = true
+glint-proxy.workspace = true
+glint-replay.workspace = true
+glint-platform.workspace = true
+glint-tap.workspace = true
+tokio.workspace = true
+clap.workspace = true
+owo-colors.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+anyhow.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "glint-hook"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fail-open lifecycle hook reporter CLI for Claude Code and Google Antigravity"
+
+[dependencies]
+glint-protocol.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true

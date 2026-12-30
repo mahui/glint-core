@@ -1,0 +1,85 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/glint-protocol",
+    "crates/glint-adapters",
+    "crates/glint-tree",
+    "crates/glint-storage",
+    "crates/glint-proxy",
+    "crates/glint-replay",
+    "crates/glint-platform",
+    "crates/glint-tap",
+    "crates/glint-hook",
+    "crates/glint-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Internal crates
+glint-protocol = { path = "crates/glint-protocol" }
+glint-adapters = { path = "crates/glint-adapters" }
+glint-tree = { path = "crates/glint-tree" }
+glint-storage = { path = "crates/glint-storage" }
+glint-proxy = { path = "crates/glint-proxy" }
+glint-replay = { path = "crates/glint-replay" }
+glint-platform = { path = "crates/glint-platform" }
+glint-tap = { path = "crates/glint-tap" }
+
+# Async & Networking
+tokio = { version = "1.43", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt", "codec"] }
+tokio-stream = "0.1"
+futures = "0.3"
+bytes = "1.9"
+hyper = { version = "1.6", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http = "1.2"
+http-body-util = "0.1"
+rustls = { version = "0.23", features = ["ring", "std", "tls12"] }
+tokio-rustls = "0.26"
+rustls-pemfile = "2.2"
+rcgen = { version = "0.13", features = ["pem", "ring", "x509-parser"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "gzip", "deflate", "brotli"] }
+
+# Serialization & Data
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+hex = "0.4"
+uuid = { version = "1.12", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.1"
+regex = "1.11"
+url = "2.5"
+urlencoding = "2.1"
+
+# Storage & Compression
+rusqlite = { version = "0.32", features = ["bundled"] }
+zstd = "0.13"
+
+# Tokenization
+tiktoken-rs = "0.6"
+
+# CLI & Platform
+clap = { version = "4.5", features = ["derive", "env"] }
+owo-colors = "4.1"
+which = "7.0"
+directories = "6.0"
+sysinfo = "0.33"
+
+# Logging & Errors
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2.0"
+anyhow = "1.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

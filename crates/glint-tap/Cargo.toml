@@ -1,0 +1,19 @@
+[package]
+name = "glint-tap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ultra-lightweight (~2MB) zero-blocking stdio MCP wrapper and pretty logger for Glint"
+
+[dependencies]
+# Intentionally minimal dependencies (NO reqwest) to keep binary ~2MB per spec §3.4
+glint-protocol.workspace = true
+tokio = { version = "1.43", features = ["rt-multi-thread", "io-std", "io-util", "net", "process", "sync", "time", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+clap.workspace = true
+owo-colors.workspace = true
+which.workspace = true
+zstd.workspace = true
+directories.workspace = true
